@@ -1,0 +1,35 @@
+<Window x:Class="BlindBop.MiniPlayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BlindBop Mini Player"
+        Height="210"
+        Width="520"
+        MinHeight="190"
+        MinWidth="420"
+        WindowStartupLocation="CenterOwner"
+        KeyDown="Window_KeyDown">
+    <DockPanel Margin="12">
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="MiniStatusText" Text="Ready" AutomationProperties.LiveSetting="Assertive" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <StackPanel>
+            <TextBlock Text="Now playing" FontWeight="SemiBold" />
+            <TextBlock x:Name="MiniNowPlayingText" Text="Nothing playing" TextWrapping="Wrap" Margin="0,2,0,6" />
+            <TextBlock x:Name="MiniElapsedText" Text="0:00 / 0:00" Margin="0,0,0,10" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button x:Name="MiniPreviousButton" Content="Previous" MinWidth="80" Margin="0,0,6,0" Click="PreviousButton_Click" />
+                <Button x:Name="MiniPlayPauseButton" Content="Play/Pause" MinWidth="90" Margin="0,0,6,0" Click="PlayPauseButton_Click" />
+                <Button x:Name="MiniStopButton" Content="Stop" MinWidth="70" Margin="0,0,6,0" Click="StopButton_Click" />
+                <Button x:Name="MiniNextButton" Content="Next" MinWidth="70" Margin="0,0,6,0" Click="NextButton_Click" />
+                <Button Content="Open Main Window" MinWidth="130" Click="OpenMainWindowButton_Click" />
+            </StackPanel>
+
+            <Label Content="Volume" Target="{Binding ElementName=MiniVolumeSlider}" Padding="0" />
+            <Slider x:Name="MiniVolumeSlider" Minimum="0" Maximum="100" SmallChange="1" LargeChange="5" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="VolumeSlider_ValueChanged" />
+        </StackPanel>
+    </DockPanel>
+</Window>
